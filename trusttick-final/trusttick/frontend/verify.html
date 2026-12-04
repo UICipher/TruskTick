@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustTick | Check a payment</title>
+  <meta name="description" content="Upload a payment screenshot and verify it.">
+  <meta name="theme-color" content="#f2eadc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231d5a47'/%3E%3Cpath d='M16 34l12 12 22-26' fill='none' stroke='%23fbf7ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>Session.require();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="home.html"><span class="brand-mark" aria-hidden="true">&#10003;</span>TrustTick</a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="home.html">Home</a>
+        <a href="verify.html" aria-current="page">Verify</a>
+        <a href="ledger.html">Ledger</a>
+        <a href="history.html">History</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="shop-chip">Shop <strong data-shop-id>&mdash;</strong></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+<main class="container">
+
+  <h1>Check a payment</h1>
+
+  <p class="lead">
+    Upload the customer's screenshot. We check it against the payments you actually received.
+  </p>
+
+  <!-- Upload Section -->
+  <section class="card" aria-labelledby="uploadHeading">
+
+    <h2 id="uploadHeading">The screenshot</h2>
+
+    <div id="uploadMessage" aria-live="polite"></div>
+
+    <input
+      type="file"
+      id="fileInput"
+      class="sr-only"
+      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+    >
+
+    <div
+      id="dropzone"
+      class="dropzone"
+      role="button"
+      tabindex="0"
+      aria-describedby="dzHint"
+    >
+      <div class="dz-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6h38v52l-6.3-4.6L38.5 58l-6.5-4.6L25.500 58l-6.2-4.600L13 58z"/><path d="M21 18h22M21 27h22M21 36h12"/><path d="M36 43l5 5 9-11" stroke="#b2301d" stroke-width="3.4"/></svg></div>
+      <div class="dz-title">
+        Tap to pick the screenshot, or drop it here
+      </div>
+      <div class="dz-sub" id="dzHint">
+        JPG, JPEG or PNG · up to
+        <span id="maxMb">10</span> MB
+      </div>
+    </div>
+
+    <div id="previewWrap" class="preview-wrap hidden">
+
+      <img
+        id="previewImg"
+        class="preview-img"
+        alt="Preview of the uploaded payment screenshot"
+      >
+
+      <div class="file-meta">
+        <span class="name" id="fileName"></span>
+        <span id="fileSize"></span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="changeBtn" type="button">
+          Change image
+        </button>
+
+        <button class="btn btn-danger-ghost" id="removeBtn" type="button">
+          Remove
+        </button>
+      </div>
+
+    </div>
+
+    <div style="margin-top:16px">
+      <button
+        class="btn btn-primary btn-block"
+        id="verifyBtn"
+        type="button"
+        disabled
+      >
+        <span id="verifyBtnText">Verify Payment</span>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Verification Timeline -->
+  <section
+    class="card hidden"
+    id="timelineCard"
+    aria-labelledby="timelineHeading"
+    aria-live="polite"
+  >
+
+    <h2 id="timelineHeading">What the agents did</h2>
+
+    <div id="waitingBox" class="waiting hidden">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>
+        Agents are checking the screenshot. Each step's result will appear here as soon as the server responds…
+      </span>
+    </div>
+
+    <div id="guardianAlert"></div>
+
+    <ol class="timeline" id="timeline"></ol>
+
+  </section>
+
+  <!-- Verification Result -->
+  <section id="resultSection" class="hidden" aria-live="polite">
+
+    <div id="verdictBox"></div>
+
+    <!-- Risk Score -->
+    <div class="risk-card">
+
+      <div class="risk-heading">
+        <div>
+          <h2>How risky is it?</h2>
+          <p class="muted small">
+            0% is safe, 100% is very likely a fake
+          </p>
+        </div>
+
+        <div class="risk-number" id="riskNumber">
+          Not available
+        </div>
+      </div>
+
+      <div class="risk-track">
+        <div class="risk-fill" id="riskFill"></div>
+      </div>
+
+    </div>
+
+    <!-- Ledger Matching -->
+    <div class="match-card">
+
+      <h2>Screenshot vs your ledger</h2>
+
+      <p class="muted small">
+        Line by line, what matched and what did not.
+      </p>
+
+      <div class="match-grid">
+
+        <div class="match-item">
+          <div class="match-label">Transaction ID Found</div>
+          <div class="match-value" id="idMatch">Not available</div>
+        </div>
+
+        <div class="match-item">
+          <div class="match-label">Duplicate Transaction</div>
+          <div class="match-value" id="duplicateMatch">Not available</div>
+        </div>
+
+        <div class="match-item">
+          <div class="match-label">Amount Matching</div>
+          <div class="match-value" id="amountMatch">Not available</div>
+        </div>
+
+        <div class="match-item">
+          <div class="match-label">Time Difference</div>
+          <div class="match-value" id="timeDifference">Not available</div>
+        </div>
+
+      </div>
+
+      <div class="warning-list" id="matchingWarnings"></div>
+
+    </div>
+
+    <!-- AI Explanation -->
+    <div class="reason-card">
+
+      <h2>In plain words</h2>
+
+      <p id="verdictReason" style="margin-top:12px">
+        Not available
+      </p>
+
+    </div>
+
+    <!-- Extracted Information -->
+    <div class="card" id="extractedCard">
+
+      <h2>What we read from the screenshot</h2>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <div class="label">Amount</div>
+          <div class="value" id="exAmount"></div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Transaction ID</div>
+          <div class="value mono" id="exTxn"></div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Date &amp; time</div>
+          <div class="value" id="exDateTime"></div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Sender</div>
+          <div class="value" id="exSender"></div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Payment App</div>
+          <div class="value" id="exApp"></div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Reading Confidence</div>
+          <div class="value" id="exConfidence"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="newCheckBtn" type="button">
+        Check another payment
+      </button>
+    </div>
+
+  </section>
+
+</main>
+  <footer class="footer">
+    <div class="made">Made with chai and sleepless nights for the GDG Live Pakistan Buildathon 2026.</div>
+    <div>TrustTick &middot; guarded by AgentDNA &middot; <a href="home.html#team">Meet the team</a></div>
+  </footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>

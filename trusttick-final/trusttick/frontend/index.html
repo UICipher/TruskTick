@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustTick | Check the payment before you hand over the goods</title>
+  <meta name="description" content="TrustTick checks payment screenshots against what actually reached your account.">
+  <meta name="theme-color" content="#f2eadc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231d5a47'/%3E%3Cpath d='M16 34l12 12 22-26' fill='none' stroke='%23fbf7ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#10003;</span>TrustTick</a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="#team">The team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="landing">
+      <div>
+        <span class="tagline">pehle tick, phir saaman</span>
+        <h1>That screenshot says <em>paid.</em> Did the money actually arrive?</h1>
+        <p class="lead">Fake payment screenshots cost small shops real money. TrustTick reads the screenshot and checks it against the payments you really received. It tells you in seconds if it is real, suspicious or fake.</p>
+
+        <div class="proof" aria-hidden="true">
+          <div class="slip">
+            <h4>Customer's screenshot</h4>
+            <div class="row"><span>txn</span><b>TT000001</b></div>
+            <div class="row bad"><span>amount</span><b>Rs. 1,500</b></div>
+            <div class="row"><span>sender</span><b>Ayesha Khan</b></div>
+            <div class="row ok"><span>your ledger says</span><b>Rs. 250</b></div>
+          </div>
+          <div class="stamp">SUSPICIOUS</div>
+          <div class="scribble note-hand">arre, amount toh alag hai!</div>
+        </div>
+      </div>
+
+      <div class="auth-wrap" style="padding-top:18px">
+        <div class="auth-slip">
+          <h2 style="margin-bottom:4px">Open your shop</h2>
+          <p class="muted small" style="margin-bottom:16px">No password for the demo. Just a Shop ID.</p>
+
+          <div class="tabs" role="tablist" aria-label="Login or sign up">
+            <button class="tab" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" type="button">Login</button>
+            <button class="tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" type="button">New shop</button>
+          </div>
+
+          <div id="authMessage" aria-live="polite"></div>
+
+          <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <div class="field">
+              <label for="loginShopId">Shop ID</label>
+              <input class="input" id="loginShopId" name="shopId" type="text" autocomplete="username" placeholder="e.g. shop-lhr-001" maxlength="30" required>
+              <div class="field-error hidden" id="loginShopIdError"></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Continue</button>
+          </form>
+
+          <form id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="hidden" novalidate>
+            <div class="field">
+              <label for="signupShopName">Shop name</label>
+              <input class="input" id="signupShopName" name="shopName" type="text" autocomplete="organization" placeholder="e.g. Ali General Store" maxlength="60">
+              <div class="hint">Optional. We show it on your home page.</div>
+            </div>
+            <div class="field">
+              <label for="signupShopId">Pick a Shop ID</label>
+              <input class="input" id="signupShopId" name="shopId" type="text" autocomplete="username" placeholder="e.g. shop-lhr-001" maxlength="30" required>
+              <div class="hint">3 to 30 characters: letters, numbers, - or _</div>
+              <div class="field-error hidden" id="signupShopIdError"></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Create my shop</button>
+          </form>
+
+          <p class="demo-note">Your Shop ID stays on this device only.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="team" id="team" aria-labelledby="teamHeading">
+      <div class="team-head">
+        <span class="kicker">team AegisAI</span>
+        <h2 id="teamHeading">The people behind the tick</h2>
+        <p>Four students, one shared problem: fake payment screenshots hurt small shopkeepers every single day. Say hello.</p>
+      </div>
+      <ul class="team-list" id="teamList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="made">Made with chai and sleepless nights for the GDG Live Pakistan Buildathon 2026.</div>
+    <div>TrustTick &middot; guarded by AgentDNA &middot; <a href="#team">Meet the team</a></div>
+  </footer>
+
+  <script src="js/login.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>

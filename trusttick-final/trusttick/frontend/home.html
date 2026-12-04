@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustTick | Home</title>
+  <meta name="description" content="Your TrustTick desk.">
+  <meta name="theme-color" content="#f2eadc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231d5a47'/%3E%3Cpath d='M16 34l12 12 22-26' fill='none' stroke='%23fbf7ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>Session.require();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="home.html"><span class="brand-mark" aria-hidden="true">&#10003;</span>TrustTick</a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="home.html" aria-current="page">Home</a>
+        <a href="verify.html">Verify</a>
+        <a href="ledger.html">Ledger</a>
+        <a href="history.html">History</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="shop-chip">Shop <strong data-shop-id>&mdash;</strong></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h1 id="welcomeTitle">Salaam!</h1>
+      <p class="muted">Before you hand over the goods, check the payment here. It only takes a few seconds.</p>
+      <div class="shop-id-big">Shop ID <strong data-shop-id>&mdash;</strong></div>
+    </section>
+
+    <ol class="toc">
+      <li><a class="primary" href="verify.html"><span class="no">01</span><h3>Check a payment</h3>
+        <p>Upload the customer's screenshot. Our agents compare it with what you actually received.</p></a></li>
+      <li><a href="ledger.html"><span class="no">02</span><h3>Add your received payments</h3>
+        <p>Upload a CSV from your bank or wallet statement. This is the list every screenshot is checked against.</p></a></li>
+      <li><a href="history.html"><span class="no">03</span><h3>Look back at past checks</h3>
+        <p>Every check, with its verdict, risk and the steps the agents took.</p></a></li>
+      <li><a href="reports.html"><span class="no">04</span><h3>See the damage prevented</h3>
+        <p>Weekly and daily counts of suspicious and fake attempts, and how much they would have cost you.</p></a></li>
+    </ol>
+
+    <section class="card">
+      <h2>What happens when you press Verify</h2>
+      <div class="pipeline" aria-label="Pipeline">
+        <span class="node guard">Guardian</span><span class="arr">&rarr;</span>
+        <span class="node">Reader</span><span class="arr">&rarr;</span>
+        <span class="node guard">Guardian</span><span class="arr">&rarr;</span>
+        <span class="node">Matcher</span><span class="arr">&rarr;</span>
+        <span class="node">Verdict</span>
+      </div>
+      <ol class="how-list">
+        <li>The Reader pulls the amount, transaction ID, time and sender out of the screenshot.</li>
+        <li>The Matcher looks for that exact payment in your ledger and checks that it was not already used.</li>
+        <li>Fixed rules, not an AI's mood, decide Real, Suspicious or Fake.</li>
+      </ol>
+      <p class="guard-note"><strong>AgentDNA keeps the agents honest.</strong><br>
+        <span class="muted">Every agent has an identity and only the permissions it needs. Handoffs between agents are signed, so a tampered result is caught, and text hidden inside a screenshot cannot give orders to the system.</span></p>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="teamHeading">
+      <div class="team-head">
+        <span class="kicker">team AegisAI</span>
+        <h2 id="teamHeading">The people behind the tick</h2>
+        <p>Four students, one shared problem: fake payment screenshots hurt small shopkeepers every single day. Say hello.</p>
+      </div>
+      <ul class="team-list" id="teamList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="made">Made with chai and sleepless nights for the GDG Live Pakistan Buildathon 2026.</div>
+    <div>TrustTick &middot; guarded by AgentDNA &middot; <a href="#team">Meet the team</a></div>
+  </footer>
+
+  <script src="js/home.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>

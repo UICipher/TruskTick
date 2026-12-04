@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustTick | Your received payments</title>
+  <meta name="description" content="Upload your received-payments CSV.">
+  <meta name="theme-color" content="#f2eadc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231d5a47'/%3E%3Cpath d='M16 34l12 12 22-26' fill='none' stroke='%23fbf7ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>Session.require();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="home.html"><span class="brand-mark" aria-hidden="true">&#10003;</span>TrustTick</a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="home.html">Home</a>
+        <a href="verify.html">Verify</a>
+        <a href="ledger.html" aria-current="page">Ledger</a>
+        <a href="history.html">History</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="shop-chip">Shop <strong data-shop-id>&mdash;</strong></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+<main class="container">
+    <h1>Your received payments</h1>
+    <p class="lead">Upload what really reached your account, straight from your bank or wallet statement. Every screenshot is checked against this list.</p>
+
+    <section class="card" aria-labelledby="formatHeading">
+      <h2 id="formatHeading">Required CSV format</h2>
+      <p class="muted small" style="margin-bottom:10px">The first row must be these column headers, in this order:</p>
+      <div class="format-box" id="formatBox"></div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-ghost btn-sm" id="templateBtn" type="button">Get an empty template</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ledgerHeading">
+      <h2 id="ledgerHeading">Upload your khata</h2>
+
+      <div id="ledgerMessage" aria-live="polite"></div>
+
+      <input type="file" id="csvInput" class="sr-only" accept=".csv,text/csv">
+
+      <div id="csvDropzone" class="dropzone" role="button" tabindex="0" aria-describedby="csvHint">
+        <div class="dz-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="7" width="40" height="50" rx="3"/><path d="M20 7v50M27 20h18M27 29h18M27 38h12"/></svg></div>
+        <div class="dz-title">Tap to pick your CSV, or drop it here</div>
+        <div class="dz-sub" id="csvHint">.csv only · up to <span id="maxCsvMb">5</span> MB</div>
+      </div>
+
+      <div id="csvSelected" class="hidden">
+        <div class="file-meta" style="margin-bottom:12px">
+          <span class="name" id="csvName"></span>
+          <span id="csvMeta"></span>
+        </div>
+        <div id="headerCheck"></div>
+        <div id="csvPreview"></div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn btn-secondary" id="csvChangeBtn" type="button">Change file</button>
+          <button class="btn btn-danger-ghost" id="csvRemoveBtn" type="button">Remove</button>
+        </div>
+      </div>
+
+      <fieldset class="mode-group">
+        <legend>What should happen to your existing ledger?</legend>
+        <label class="mode-option">
+          <input type="radio" name="ledgerMode" value="append">
+          <span>
+            <strong>Add to my ledger</strong>
+            <span class="muted small">Keep the payments already uploaded and add these new rows.</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="ledgerMode" value="replace">
+          <span>
+            <strong>Replace my ledger</strong>
+            <span class="muted small">Delete all previously uploaded payments and keep only this file.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div style="margin-top:16px">
+        <button class="btn btn-primary btn-block" id="uploadBtn" type="button" disabled>
+          <span id="uploadBtnText">Upload Ledger</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="made">Made with chai and sleepless nights for the GDG Live Pakistan Buildathon 2026.</div>
+    <div>TrustTick &middot; guarded by AgentDNA &middot; <a href="home.html#team">Meet the team</a></div>
+  </footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/ledger.js"></script>
+</body>
+</html>

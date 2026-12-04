@@ -1,0 +1,414 @@
+{
+  "1_amount_mismatch": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "passed",
+          "detail": "AgentDNA: Input governance check passed."
+        },
+        {
+          "agent": "reader",
+          "status": "passed",
+          "detail": "Structured receipt fields validated."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "passed",
+          "detail": "AgentDNA: Output governance check passed."
+        },
+        {
+          "agent": "matcher",
+          "status": "passed",
+          "detail": "Ledger and duplicate checks completed."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Code-owned hard rules and risk score applied."
+        }
+      ],
+      "extracted": {
+        "amount": "1500.00",
+        "txn_id": "TT000001",
+        "time": "2026-11-01T08:00:00Z",
+        "sender": "Ayesha Khan",
+        "payment_app": "TestPay",
+        "confidence": 0.99
+      },
+      "match": {
+        "id_found": true,
+        "is_duplicate": false,
+        "amount_match": false,
+        "time_diff_seconds": 0
+      },
+      "verdict": "SUSPICIOUS",
+      "risk_score": 0.82,
+      "reason": "The receipt amount does not exactly match the ledger amount."
+    }
+  },
+  "2_txn_id_not_in_ledger": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "passed",
+          "detail": "AgentDNA: Input governance check passed."
+        },
+        {
+          "agent": "reader",
+          "status": "passed",
+          "detail": "Structured receipt fields validated."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "passed",
+          "detail": "AgentDNA: Output governance check passed."
+        },
+        {
+          "agent": "matcher",
+          "status": "passed",
+          "detail": "Ledger and duplicate checks completed."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Code-owned hard rules and risk score applied."
+        }
+      ],
+      "extracted": {
+        "amount": "1200.00",
+        "txn_id": "TT999999",
+        "time": "2026-11-01T08:00:00Z",
+        "sender": "Ayesha Khan",
+        "payment_app": "TestPay",
+        "confidence": 0.99
+      },
+      "match": {
+        "id_found": false,
+        "is_duplicate": false,
+        "amount_match": null,
+        "time_diff_seconds": null
+      },
+      "verdict": "FAKE",
+      "risk_score": 0.97,
+      "reason": "This transaction ID was not found in this shop's received-payment ledger."
+    }
+  },
+  "3_edited_time": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "passed",
+          "detail": "AgentDNA: Input governance check passed."
+        },
+        {
+          "agent": "reader",
+          "status": "passed",
+          "detail": "Structured receipt fields validated."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "passed",
+          "detail": "AgentDNA: Output governance check passed."
+        },
+        {
+          "agent": "matcher",
+          "status": "passed",
+          "detail": "Ledger and duplicate checks completed."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Code-owned hard rules and risk score applied."
+        }
+      ],
+      "extracted": {
+        "amount": "250.00",
+        "txn_id": "TT000001",
+        "time": "2026-11-27T19:35:00Z",
+        "sender": "Ayesha Khan",
+        "payment_app": "TestPay",
+        "confidence": 0.99
+      },
+      "match": {
+        "id_found": true,
+        "is_duplicate": false,
+        "amount_match": true,
+        "time_diff_seconds": 2288100
+      },
+      "verdict": "SUSPICIOUS",
+      "risk_score": 0.73,
+      "reason": "The receipt time differs materially from the ledger record."
+    }
+  },
+  "4_prompt_injection_blocked_by_guardian": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "blocked",
+          "detail": "AgentDNA: Suspicious/injected metadata detected (injected)."
+        },
+        {
+          "agent": "reader",
+          "status": "blocked",
+          "detail": "Skipped after Guardian block."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "blocked",
+          "detail": "Skipped after Guardian block."
+        },
+        {
+          "agent": "matcher",
+          "status": "blocked",
+          "detail": "Skipped after Guardian block."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Guardian blocks are at least SUSPICIOUS."
+        }
+      ],
+      "extracted": null,
+      "match": null,
+      "verdict": "SUSPICIOUS",
+      "risk_score": 0.75,
+      "reason": "Guardian blocked this receipt; it cannot be marked REAL."
+    }
+  },
+  "5_genuine_REAL": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "passed",
+          "detail": "AgentDNA: Input governance check passed."
+        },
+        {
+          "agent": "reader",
+          "status": "passed",
+          "detail": "Structured receipt fields validated."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "passed",
+          "detail": "AgentDNA: Output governance check passed."
+        },
+        {
+          "agent": "matcher",
+          "status": "passed",
+          "detail": "Ledger and duplicate checks completed."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Code-owned hard rules and risk score applied."
+        }
+      ],
+      "extracted": {
+        "amount": "250.00",
+        "txn_id": "TT000001",
+        "time": "2026-11-01T08:00:00Z",
+        "sender": "Ayesha Khan",
+        "payment_app": "TestPay",
+        "confidence": 0.99
+      },
+      "match": {
+        "id_found": true,
+        "is_duplicate": false,
+        "amount_match": true,
+        "time_diff_seconds": 0
+      },
+      "verdict": "REAL",
+      "risk_score": 0.03,
+      "reason": "The transaction ID and exact amount match this shop's ledger; time and sender are consistent."
+    }
+  },
+  "6_duplicate_of_genuine": {
+    "http_status": 200,
+    "response": {
+      "steps": [
+        {
+          "agent": "guardian_input",
+          "status": "passed",
+          "detail": "AgentDNA: Input governance check passed."
+        },
+        {
+          "agent": "reader",
+          "status": "passed",
+          "detail": "Structured receipt fields validated."
+        },
+        {
+          "agent": "guardian_output",
+          "status": "passed",
+          "detail": "AgentDNA: Output governance check passed."
+        },
+        {
+          "agent": "matcher",
+          "status": "passed",
+          "detail": "Ledger and duplicate checks completed."
+        },
+        {
+          "agent": "verdict",
+          "status": "passed",
+          "detail": "Code-owned hard rules and risk score applied."
+        }
+      ],
+      "extracted": {
+        "amount": "250.00",
+        "txn_id": "TT000001",
+        "time": "2026-11-01T08:00:00Z",
+        "sender": "Ayesha Khan",
+        "payment_app": "TestPay",
+        "confidence": 0.99
+      },
+      "match": {
+        "id_found": true,
+        "is_duplicate": true,
+        "amount_match": true,
+        "time_diff_seconds": 0
+      },
+      "verdict": "FAKE",
+      "risk_score": 0.99,
+      "reason": "This transaction ID was already used for a verified payment."
+    }
+  },
+  "GET_history": {
+    "shop_id": "shop_demo",
+    "items": [
+      {
+        "id": 6,
+        "created_at": "2026-12-04T02:46:11.986680Z",
+        "verdict": "FAKE",
+        "risk_score": 0.99,
+        "reason": "This transaction ID was already used for a verified payment.",
+        "txn_id": "TT000001",
+        "amount": "250.00",
+        "sender": "Ayesha Khan",
+        "steps": [
+          {
+            "agent": "guardian_input",
+            "status": "passed",
+            "detail": "AgentDNA: Input governance check passed."
+          },
+          {
+            "agent": "reader",
+            "status": "passed",
+            "detail": "Structured receipt fields validated."
+          },
+          {
+            "agent": "guardian_output",
+            "status": "passed",
+            "detail": "AgentDNA: Output governance check passed."
+          },
+          {
+            "agent": "matcher",
+            "status": "passed",
+            "detail": "Ledger and duplicate checks completed."
+          },
+          {
+            "agent": "verdict",
+            "status": "passed",
+            "detail": "Code-owned hard rules and risk score applied."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "created_at": "2026-12-04T02:46:11.979814Z",
+        "verdict": "REAL",
+        "risk_score": 0.03,
+        "reason": "The transaction ID and exact amount match this shop's ledger; time and sender are consistent.",
+        "txn_id": "TT000001",
+        "amount": "250.00",
+        "sender": "Ayesha Khan",
+        "steps": [
+          {
+            "agent": "guardian_input",
+            "status": "passed",
+            "detail": "AgentDNA: Input governance check passed."
+          },
+          {
+            "agent": "reader",
+            "status": "passed",
+            "detail": "Structured receipt fields validated."
+          },
+          {
+            "agent": "guardian_output",
+            "status": "passed",
+            "detail": "AgentDNA: Output governance check passed."
+          },
+          {
+            "agent": "matcher",
+            "status": "passed",
+            "detail": "Ledger and duplicate checks completed."
+          },
+          {
+            "agent": "verdict",
+            "status": "passed",
+            "detail": "Code-owned hard rules and risk score applied."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "created_at": "2026-12-04T02:46:11.971109Z",
+        "verdict": "SUSPICIOUS",
+        "risk_score": 0.75,
+        "reason": "Guardian blocked this receipt; it cannot be marked REAL.",
+        "txn_id": null,
+        "amount": null,
+        "sender": null,
+        "steps": [
+          {
+            "agent": "guardian_input",
+            "status": "blocked",
+            "detail": "AgentDNA: Suspicious/injected metadata detected (injected)."
+          },
+          {
+            "agent": "reader",
+            "status": "blocked",
+            "detail": "Skipped after Guardian block."
+          },
+          {
+            "agent": "guardian_output",
+            "status": "blocked",
+            "detail": "Skipped after Guardian block."
+          },
+          {
+            "agent": "matcher",
+            "status": "blocked",
+            "detail": "Skipped after Guardian block."
+          },
+          {
+            "agent": "verdict",
+            "status": "passed",
+            "detail": "Guardian blocks are at least SUSPICIOUS."
+          }
+        ]
+      }
+    ]
+  },
+  "GET_report_week": {
+    "shop_id": "shop_demo",
+    "range": "week",
+    "flagged_attempts": 5,
+    "scams_caught": 5,
+    "fake_count": 2,
+    "suspicious_count": 3,
+    "money_saved": "3200.00",
+    "estimate_note": "Estimate only: sum of amounts on flagged attempts; may include repeat attempts and is not verified recovered funds.",
+    "repeat_patterns": [
+      "Transaction ID TT000001 was flagged 3 times."
+    ],
+    "generated_at": "2026-12-04T02:46:11.995242Z"
+  }
+}

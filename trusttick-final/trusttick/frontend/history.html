@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustTick | Past checks</title>
+  <meta name="description" content="Every payment check, with its verdict.">
+  <meta name="theme-color" content="#f2eadc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231d5a47'/%3E%3Cpath d='M16 34l12 12 22-26' fill='none' stroke='%23fbf7ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>Session.require();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="home.html"><span class="brand-mark" aria-hidden="true">&#10003;</span>TrustTick</a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="home.html">Home</a>
+        <a href="verify.html">Verify</a>
+        <a href="ledger.html">Ledger</a>
+        <a href="history.html" aria-current="page">History</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="shop-chip">Shop <strong data-shop-id>&mdash;</strong></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container history-section">
+
+    <section class="history-heading">
+        <h1>Past checks</h1>
+        <p>Every screenshot you have checked, newest first.</p>
+    </section>
+
+
+    <section class="card">
+
+        <div class="history-controls">
+
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search by transaction ID, sender or amount"
+            >
+
+            <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="REAL">REAL</option>
+                <option value="SUSPICIOUS">SUSPICIOUS</option>
+                <option value="FAKE">FAKE</option>
+            </select>
+
+        </div>
+
+
+        <div id="historyMessage" role="status" aria-live="polite"></div>
+
+
+        <div class="history-table-wrap" id="historyTableWrap">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date & Time</th>
+                        <th>Sender</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Risk</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="history-note">
+            The backend returns a maximum of 100 history records per request.
+        </p>
+
+    </section>
+
+</main>
+  <footer class="footer">
+    <div class="made">Made with chai and sleepless nights for the GDG Live Pakistan Buildathon 2026.</div>
+    <div>TrustTick &middot; guarded by AgentDNA &middot; <a href="home.html#team">Meet the team</a></div>
+  </footer>
+
+  <script src="js/history.js"></script>
+</body>
+</html>
